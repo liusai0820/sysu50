@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校友之家场地预约系统 - 中山大学</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-badge">SYSU</div>
+                <div class="logo-text">
+                    <span class="logo-title">中山大学</span>
+                    <span class="logo-subtitle">校友之家</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">首页</a>
+                <a href="#rooms">场地介绍</a>
+                <a href="#booking">预约登记</a>
+                <a href="#records">预约记录</a>
+            </div>
+            <button class="btn-nav" onclick="scrollToForm()">立即预约</button>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg class="badge-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18M5 21V7l8-4 8 4v14M8 21v-9a2 2 0 0 1 4 0v9"/>
+                </svg>
+                <span>中山大学校友会</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-main">校友之家</span>
+                <span class="title-sub">场地预约系统</span>
+            </h1>
+            <p class="hero-desc">
+                为校友提供温馨舒适的交流空间<br>
+                传承中大精神，共叙校友情谊
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-num" id="heroTotal">0</span>
+                    <span class="stat-label">累计服务</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num">6</span>
+                    <span class="stat-label">精品场地</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num">98%</span>
+                    <span class="stat-label">好评率</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" onclick="scrollToForm()">
+                    <span>立即预约</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+                <button class="btn btn-outline btn-lg" onclick="scrollToRooms()">
+                    <span>浏览场地</span>
+                </button>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-indicator">
+                <span>向下滚动</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 场地展示 -->
+    <section class="rooms-section" id="rooms">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">VENUES</span>
+                <h2 class="section-title">精品场地</h2>
+                <p class="section-desc">多种类型空间，满足不同规模的校友活动需求</p>
+            </div>
+
+            <div class="rooms-grid">
+                <div class="room-card featured">
+                    <div class="room-image">
+                        <div class="room-placeholder conference">
+                            <div class="placeholder-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                            </div>
+                            <div class="placeholder-pattern"></div>
+                        </div>
+                        <div class="room-badge hot">热门</div>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-name">多功能会议厅</h3>
+                        <p class="room-capacity">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            容纳 50 人
+                        </p>
+                        <p class="room-desc">配备高清投影、专业音响、舞台灯光，适合大型校友聚会、年会等活动</p>
+                        <div class="room-features">
+                            <span class="feature">投影仪</span>
+                            <span class="feature">音响系统</span>
+                            <span class="feature">舞台</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-image">
+                        <div class="room-placeholder vip">
+                            <div class="placeholder-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </div>
+                            <div class="placeholder-pattern"></div>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-name">贵宾接待室</h3>
+                        <p class="room-capacity">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            容纳 10 人
+                        </p>
+                        <p class="room-desc">典雅中式装修，适合重要嘉宾接待、商务洽谈</p>
+                        <div class="room-features">
+                            <span class="feature">茶歇服务</span>
+                            <span class="feature">独立卫生间</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-image">
+                        <div class="room-placeholder meeting">
+                            <div class="placeholder-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                </svg>
+                            </div>
+                            <div class="placeholder-pattern"></div>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-name">小型洽谈室 A</h3>
+                        <p class="room-capacity">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            容纳 6 人
+                        </p>
+                        <p class="room-desc">私密空间，适合小型团队会议、项目讨论</p>
+                        <div class="room-features">
+                            <span class="feature">白板</span>
+                            <span class="feature">视频会议</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-image">
+                        <div class="room-placeholder meeting2">
+                            <div class="placeholder-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                            </div>
+                            <div class="placeholder-pattern"></div>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-name">小型洽谈室 B</h3>
+                        <p class="room-capacity">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            容纳 6 人
+                        </p>
+                        <p class="room-desc">现代简约风格，配备全套办公设施</p>
+                        <div class="room-features">
+                            <span class="feature">智能屏幕</span>
+                            <span class="feature">高速WiFi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-image">
+                        <div class="room-placeholder lounge">
+                            <div class="placeholder-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                                    <line x1="6" y1="1" x2="6" y2="4"/>
+                                    <line x1="10" y1="1" x2="10" y2="4"/>
+                                    <line x1="14" y1="1" x2="14" y2="4"/>
+                                </svg>
+                            </div>
+                            <div class="placeholder-pattern"></div>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-name">茶歇休闲区</h3>
+                        <p class="room-capacity">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            容纳 20 人
+                        </p>
+                        <p class="room-desc">轻松氛围，适合非正式聚会、茶歇交流</p>
+                        <div class="room-features">
+                            <span class="feature">咖啡机</span>
+                            <span class="feature">沙发区</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-image">
+                        <div class="room-placeholder hall">
+                            <div class="placeholder-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="23"/>
+                                    <line x1="8" y1="23" x2="16" y2="23"/>
+                                </svg>
+                            </div>
+                            <div class="placeholder-pattern"></div>
+                        </div>
+                        <div class="room-badge new">新品</div>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-name">路演大厅</h3>
+                        <p class="room-capacity">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            容纳 100 人
+                        </p>
+                        <p class="room-desc">阶梯式座位，专业路演设备，适合大型讲座、发布会</p>
+                        <div class="room-features">
+                            <span class="feature">LED大屏</span>
+                            <span class="feature">同声传译</span>
+                            <span class="feature">录播系统</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预约表单区 -->
+    <section class="booking-section" id="booking">
+        <div class="booking-bg"></div>
+        <div class="section-container">
+            <div class="booking-layout">
+                <!-- 左侧信息 -->
+                <div class="booking-info">
+                    <span class="section-tag light">RESERVATION</span>
+                    <h2 class="section-title light">预约登记</h2>
+                    <p class="section-desc light">填写以下信息完成场地预约，我们将在24小时内确认您的预约</p>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                            <div class="info-text">
+                                <strong>预约须知</strong>
+                                <span>请提前3天预约，取消需提前24小时</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </div>
+                            <div class="info-text">
+                                <strong>咨询热线</strong>
+                                <span>020-8411-0000（工作日 9:00-18:00）</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                            <div class="info-text">
+                                <strong>地址</strong>
+                                <span>深圳市福田区益田路48号深圳福田校友之家</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧表单 -->
+                <div class="booking-form-wrapper">
+                    <form class="booking-form" id="form">
+                        <div class="form-header">
+                            <h3>填写预约信息</h3>
+                        </div>
+
+                        <!-- 预约人信息 -->
+                        <div class="form-section">
+                            <h4 class="form-section-title">预约人信息</h4>
+                            <div class="form-group">
+                                <label for="name">姓名 <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">联系电话 <span class="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" placeholder="138xxxx8888" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">邮箱</label>
+                                    <input type="email" id="email" name="email" placeholder="example@sysu.edu.cn">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="identity">校友身份 <span class="required">*</span></label>
+                                <div class="select-wrapper">
+                                    <select id="identity" name="identity" required>
+                                        <option value="">请选择身份</option>
+                                        <option value="本科校友">本科校友</option>
+                                        <option value="硕士校友">硕士校友</option>
+                                        <option value="博士校友">博士校友</option>
+                                        <option value="教职工">教职工</option>
+                                        <option value="校友企业">校友企业代表</option>
+                                        <option value="其他">其他</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 预约详情 -->
+                        <div class="form-section">
+                            <h4 class="form-section-title">预约详情</h4>
+                            <div class="form-group">
+                                <label for="room">预约场地 <span class="required">*</span></label>
+                                <div class="select-wrapper">
+                                    <select id="room" name="room" required>
+                                        <option value="">请选择场地</option>
+                                        <option value="多功能会议厅">多功能会议厅（50人）</option>
+                                        <option value="贵宾接待室">贵宾接待室（10人）</option>
+                                        <option value="小型洽谈室A">小型洽谈室A（6人）</option>
+                                        <option value="小型洽谈室B">小型洽谈室B（6人）</option>
+                                        <option value="茶歇休闲区">茶歇休闲区（20人）</option>
+                                        <option value="路演大厅">路演大厅（100人）</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="date">使用日期 <span class="required">*</span></label>
+                                    <input type="date" id="date" name="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="participants">参与人数 <span class="required">*</span></label>
+                                    <input type="number" id="participants" name="participants" min="1" max="100" placeholder="请输入人数" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="startTime">开始时间 <span class="required">*</span></label>
+                                    <div class="select-wrapper">
+                                        <select id="startTime" name="startTime" required>
+                                            <option value="">选择时间</option>
+                                            <option value="08:00">08:00</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="12:00">12:00</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="16:00">16:00</option>
+                                            <option value="17:00">17:00</option>
+                                            <option value="18:00">18:00</option>
+                                            <option value="19:00">19:00</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="endTime">结束时间 <span class="required">*</span></label>
+                                    <div class="select-wrapper">
+                                        <select id="endTime" name="endTime" required>
+                                            <option value="">选择时间</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="12:00">12:00</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="16:00">16:00</option>
+                                            <option value="17:00">17:00</option>
+                                            <option value="18:00">18:00</option>
+                                            <option value="19:00">19:00</option>
+                                            <option value="20:00">20:00</option>
+                                            <option value="21:00">21:00</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 服务需求 -->
+                        <div class="form-section">
+                            <h4 class="form-section-title">服务需求</h4>
+
+                            <div class="checkbox-card">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="needAssistant" name="needAssistant">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-content">
+                                        <strong>需要商务助理服务</strong>
+                                        <span>提供接待引导、茶水服务、设备调试等支持</span>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div class="form-group" id="assistantDetails" style="display: none;">
+                                <label for="assistantDesc">服务说明</label>
+                                <textarea id="assistantDesc" name="assistantDesc" rows="2" placeholder="请描述具体需求，如：重要嘉宾接待、设备演示支持等"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>附加服务</label>
+                                <div class="service-chips">
+                                    <label class="chip">
+                                        <input type="checkbox" name="services" value="投影仪">
+                                        <span>投影仪</span>
+                                    </label>
+                                    <label class="chip">
+                                        <input type="checkbox" name="services" value="音响设备">
+                                        <span>音响设备</span>
+                                    </label>
+                                    <label class="chip">
+                                        <input type="checkbox" name="services" value="白板">
+                                        <span>白板</span>
+                                    </label>
+                                    <label class="chip">
+                                        <input type="checkbox" name="services" value="茶歇服务">
+                                        <span>茶歇服务</span>
+                                    </label>
+                                    <label class="chip">
+                                        <input type="checkbox" name="services" value="餐饮服务">
+                                        <span>餐饮服务</span>
+                                    </label>
+                                    <label class="chip">
+                                        <input type="checkbox" name="services" value="停车位">
+                                        <span>停车位</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="purpose">使用目的 <span class="required">*</span></label>
+                                <div class="select-wrapper">
+                                    <select id="purpose" name="purpose" required>
+                                        <option value="">请选择使用目的</option>
+                                        <option value="校友聚会">校友聚会</option>
+                                        <option value="商务洽谈">商务洽谈</option>
+                                        <option value="项目路演">项目路演</option>
+                                        <option value="学术研讨">学术研讨</option>
+                                        <option value="社团活动">社团活动</option>
+                                        <option value="招聘宣讲">招聘宣讲</option>
+                                        <option value="其他">其他</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">备注说明</label>
+                                <textarea id="notes" name="notes" rows="3" placeholder="如有其他特殊需求，请在此说明..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">
+                            <span>提交预约</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预约记录 -->
+    <section class="records-section" id="records">
+        <div class="section-container">
+            <div class="section-header center">
+                <span class="section-tag">RECORDS</span>
+                <h2 class="section-title">预约记录</h2>
+                <p class="section-desc">查看您的预约历史和当前预约状态</p>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <span class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </span>
+                    <div class="stat-data">
+                        <span class="stat-number" id="totalBookings">0</span>
+                        <span class="stat-name">总预约</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </span>
+                    <div class="stat-data">
+                        <span class="stat-number" id="todayBookings">0</span>
+                        <span class="stat-name">今日</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </span>
+                    <div class="stat-data">
+                        <span class="stat-number" id="assistantBookings">0</span>
+                        <span class="stat-name">需助理</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </span>
+                    <div class="stat-data">
+                        <span class="stat-number" id="pendingBookings">0</span>
+                        <span class="stat-name">待进行</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 筛选标签 -->
+            <div class="filter-bar">
+                <button class="filter-tab active" data-filter="all">全部记录</button>
+                <button class="filter-tab" data-filter="today">今日预约</button>
+                <button class="filter-tab" data-filter="upcoming">待进行</button>
+                <button class="filter-tab" data-filter="past">已结束</button>
+            </div>
+
+            <!-- 预约列表 -->
+            <div class="booking-list" id="bookingList">
+                <!-- 动态生成 -->
+            </div>
+
+            <!-- 空状态 -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-illustration">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <polyline points="22,4 12,14 2,4"/>
+                        </svg>
+                    </div>
+                    <div class="empty-decoration"></div>
+                </div>
+                <h3>暂无预约记录</h3>
+                <p>您还没有任何场地预约，点击下方按钮开始预约吧</p>
+                <button class="btn btn-primary" onclick="scrollToForm()">立即预约</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">SYSU</div>
+                    <div class="footer-text">
+                        <h4>中山大学校友之家</h4>
+                        <p>传承百年精神，凝聚校友力量</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h5>快速链接</h5>
+                        <a href="#home">首页</a>
+                        <a href="#rooms">场地介绍</a>
+                        <a href="#booking">预约登记</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>联系我们</h5>
+                        <p>电话：020-8411-0000</p>
+                        <p>邮箱：alumni@sysu.edu.cn</p>
+                        <p>地址：深圳市福田区益田路48号</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 中山大学校友会 版权所有</p>
+                <p class="motto">博学 审问 慎思 明辨 笃行</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"></div>
+        <div class="toast-message">操作成功</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
